@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Site Minos — Chargement</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="scanlines"></div>
+
+  <main class="page">
+    <section class="brand">
+      <div class="logo-mark" aria-hidden="true">
+        <img src="assets/logo.png" alt="Logo Site Minos" />
+      </div>
+
+      <div class="brand-copy">
+        <p class="eyebrow">FONDATION SCP — INSTALLATION FRANÇAISE</p>
+        <h1>SITE <span>MINOS</span></h1>
+        <p class="subtitle">Sécuriser. Contenir. Protéger.</p>
+      </div>
+    </section>
+
+    <section class="loading-card">
+      <div class="card-header">
+        <div>
+          <p class="label">CONNEXION AU SERVEUR</p>
+          <h2 id="server-name">Site Minos — SCP RP</h2>
+        </div>
+        <div class="status-dot-wrap">
+          <span class="status-dot"></span>
+          <span id="status-text">Initialisation</span>
+        </div>
+      </div>
+
+      <div class="progress-area">
+        <div class="progress-meta">
+          <span id="loading-text">Préparation des ressources...</span>
+          <span id="progress-value">0%</span>
+        </div>
+
+        <div class="progress-track">
+          <div id="progress-bar" class="progress-bar"></div>
+          <div class="progress-glow"></div>
+        </div>
+
+        <p id="file-text" class="file-text">En attente des fichiers du serveur...</p>
+      </div>
+
+      <div class="info-grid">
+        <article class="info-box">
+          <span class="info-title">Joueur</span>
+          <strong id="player-name">Agent inconnu</strong>
+        </article>
+        <article class="info-box">
+          <span class="info-title">SteamID</span>
+          <strong id="steam-id">En attente</strong>
+        </article>
+        <article class="info-box">
+          <span class="info-title">Carte</span>
+          <strong id="map-name">Chargement...</strong>
+        </article>
+        <article class="info-box">
+          <span class="info-title">Mode</span>
+          <strong>SCP Roleplay</strong>
+        </article>
+      </div>
+    </section>
+
+    <section class="bottom-panel">
+      <div class="tip-card">
+        <span class="tip-label">CONSEIL</span>
+        <p id="tip-text">Respectez le règlement et privilégiez toujours le roleplay.</p>
+      </div>
+
+      <div class="links">
+        <a href="https://discord.gg/JAx7stnyZh" target="_blank" rel="noopener">Discord</a>
+        <a href="https://site-minos.tebex.io/" target="_blank" rel="noopener">Boutique</a>
+        <button id="music-toggle" type="button">Musique : OFF</button>
+      </div>
+    </section>
+  </main>
+
+  <audio id="background-music" loop preload="auto">
+    <source src="assets/music.mp3" type="audio/mpeg">
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
