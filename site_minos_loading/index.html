@@ -1,93 +1,168 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Site Minos — Chargement</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#050609" />
+  <title>Site Minos — Accès sécurisé</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="noise"></div>
-  <div class="scanlines"></div>
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient__grid"></div>
+    <div class="ambient__glow ambient__glow--one"></div>
+    <div class="ambient__glow ambient__glow--two"></div>
+    <div class="ambient__grain"></div>
+    <div class="ambient__vignette"></div>
+  </div>
 
-  <main class="page">
-    <section class="brand">
-      <div class="logo-mark" aria-hidden="true">
-        <img src="assets/logo.png" alt="Logo Site Minos" />
+  <main class="shell">
+    <header class="topbar">
+      <a class="identity" href="#" aria-label="Site Minos">
+        <span class="identity__logo">
+          <img src="assets/logo.png" alt="" />
+        </span>
+        <span class="identity__copy">
+          <strong>SITE MINOS</strong>
+          <small>INSTALLATION SCP — FRANCE</small>
+        </span>
+      </a>
+
+      <div class="topbar__right">
+        <span class="secure"><i></i> LIAISON SÉCURISÉE</span>
+        <span class="clock" id="clock">--:--:--</span>
+      </div>
+    </header>
+
+    <section class="layout">
+      <div class="hero">
+        <div class="hero__content">
+          <div class="classification"><span>ACCÈS</span> NIVEAU INTERNE</div>
+          <p class="hero__eyebrow">FONDATION SCP · TERMINAL D'AUTHENTIFICATION</p>
+          <h1>Bienvenue sur<br><em>Site Minos.</em></h1>
+          <p class="hero__lead">
+            Préparation de votre session roleplay, vérification des ressources
+            et synchronisation avec l'installation.
+          </p>
+
+          <div class="motto" aria-label="Devise">
+            <span>SECURE</span><i></i><span>CONTAIN</span><i></i><span>PROTECT</span>
+          </div>
+        </div>
+
+        <div class="hero__footer">
+          <div class="tip">
+            <div class="tip__index" id="tip-index">01</div>
+            <div>
+              <small>PROTOCOLE / CONSEIL</small>
+              <p id="tip-text">Respectez le règlement et privilégiez toujours le roleplay.</p>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div class="brand-copy">
-        <p class="eyebrow">FONDATION SCP — INSTALLATION FRANÇAISE</p>
-        <h1>SITE <span>MINOS</span></h1>
-        <p class="subtitle">Sécuriser. Contenir. Protéger.</p>
-      </div>
+      <aside class="terminal" aria-label="État du chargement">
+        <div class="terminal__head">
+          <div>
+            <span class="terminal__kicker">SESSION ENTRANTE</span>
+            <h2 id="server-name">Site Minos — SCP RP</h2>
+          </div>
+          <div class="live" id="live-state">
+            <span class="live__dot"></span>
+            <span id="status-text">INITIALISATION</span>
+          </div>
+        </div>
+
+        <div class="terminal__rule"></div>
+
+        <section class="profile">
+          <div class="profile__avatar" aria-hidden="true">
+            <img id="player-avatar" alt="" hidden />
+            <span id="player-initial">?</span>
+            <i id="player-presence" class="profile__presence"></i>
+          </div>
+          <div class="profile__main">
+            <small>PROFIL STEAM AUTHENTIFIÉ</small>
+            <strong id="player-name">Identification Steam…</strong>
+            <span id="steam-id">SteamID en attente</span>
+            <a id="steam-profile-link" class="profile__link" href="#" target="_blank" rel="noopener noreferrer" hidden>PROFIL STEAM ↗</a>
+          </div>
+          <div class="profile__badge" id="profile-badge">SYNC</div>
+        </section>
+
+        <section class="progress">
+          <div class="progress__top">
+            <div>
+              <small>ÉTAT DE CONNEXION</small>
+              <strong id="loading-text">Préparation des ressources</strong>
+            </div>
+            <div class="progress__number"><span id="progress-value">0</span><sup>%</sup></div>
+          </div>
+
+          <div class="progress__track" aria-hidden="true">
+            <div class="progress__fill" id="progress-bar"></div>
+            <div class="progress__marker" id="progress-marker"></div>
+          </div>
+
+          <div class="progress__ticks" aria-hidden="true">
+            <span>0</span><span>25</span><span>50</span><span>75</span><span>100</span>
+          </div>
+
+          <div class="file-line">
+            <span class="file-line__icon">↓</span>
+            <span id="file-text">En attente des ressources du serveur...</span>
+          </div>
+        </section>
+
+        <section class="telemetry">
+          <article>
+            <small>CARTE</small>
+            <strong id="map-name">Chargement…</strong>
+          </article>
+          <article>
+            <small>MODE</small>
+            <strong id="gamemode-name">SCP Roleplay</strong>
+          </article>
+          <article>
+            <small>FICHIERS</small>
+            <strong id="files-count">— / —</strong>
+          </article>
+        </section>
+
+        <section class="sequence" aria-label="Séquence de connexion">
+          <div class="sequence__item is-active" data-step="session">
+            <i>01</i><span>Session</span><b></b>
+          </div>
+          <div class="sequence__item" data-step="resources">
+            <i>02</i><span>Ressources</span><b></b>
+          </div>
+          <div class="sequence__item" data-step="ready">
+            <i>03</i><span>Accès</span><b></b>
+          </div>
+        </section>
+      </aside>
     </section>
 
-    <section class="loading-card">
-      <div class="card-header">
-        <div>
-          <p class="label">CONNEXION AU SERVEUR</p>
-          <h2 id="server-name">Site Minos — SCP RP</h2>
-        </div>
-        <div class="status-dot-wrap">
-          <span class="status-dot"></span>
-          <span id="status-text">Initialisation</span>
-        </div>
+    <footer class="footer">
+      <div class="footer__meta">
+        <span>SITE MINOS</span>
+        <span class="footer__sep"></span>
+        <span id="footer-map">RÉSEAU INTERNE</span>
       </div>
 
-      <div class="progress-area">
-        <div class="progress-meta">
-          <span id="loading-text">Préparation des ressources...</span>
-          <span id="progress-value">0%</span>
-        </div>
-
-        <div class="progress-track">
-          <div id="progress-bar" class="progress-bar"></div>
-          <div class="progress-glow"></div>
-        </div>
-
-        <p id="file-text" class="file-text">En attente des fichiers du serveur...</p>
-      </div>
-
-      <div class="info-grid">
-        <article class="info-box">
-          <span class="info-title">Joueur</span>
-          <strong id="player-name">Agent inconnu</strong>
-        </article>
-        <article class="info-box">
-          <span class="info-title">SteamID</span>
-          <strong id="steam-id">En attente</strong>
-        </article>
-        <article class="info-box">
-          <span class="info-title">Carte</span>
-          <strong id="map-name">Chargement...</strong>
-        </article>
-        <article class="info-box">
-          <span class="info-title">Mode</span>
-          <strong>SCP Roleplay</strong>
-        </article>
-      </div>
-    </section>
-
-    <section class="bottom-panel">
-      <div class="tip-card">
-        <span class="tip-label">CONSEIL</span>
-        <p id="tip-text">Respectez le règlement et privilégiez toujours le roleplay.</p>
-      </div>
-
-      <div class="links">
-        <a href="https://discord.gg/JAx7stnyZh" target="_blank" rel="noopener">Discord</a>
-        <a href="https://site-minos.tebex.io/" target="_blank" rel="noopener">Boutique</a>
-        <button id="music-toggle" type="button">Musique : OFF</button>
-      </div>
-    </section>
+      <nav class="actions" aria-label="Liens rapides">
+        <a href="https://discord.gg/JAx7stnyZh" target="_blank" rel="noopener noreferrer">DISCORD <span>↗</span></a>
+        <a href="https://site-minos.tebex.io/" target="_blank" rel="noopener noreferrer">BOUTIQUE <span>↗</span></a>
+        <button id="music-toggle" type="button" aria-pressed="false">AUDIO <span id="music-state">OFF</span></button>
+      </nav>
+    </footer>
   </main>
 
-  <audio id="background-music" loop preload="auto">
-    <source src="assets/music.mp3" type="audio/mpeg">
+  <audio id="background-music" loop preload="none">
+    <source src="assets/music.mp3" type="audio/mpeg" />
   </audio>
 
   <script src="script.js"></script>
